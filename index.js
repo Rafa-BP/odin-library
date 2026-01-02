@@ -17,6 +17,7 @@ function addBookToLibrary(name, year) {
 function makeCard(book) {
     let newDiv = document.createElement("div");
     newDiv.classList.add("card");
+    newDiv.id = book.id;
 
     let title = document.createElement("h3");
     title.textContent = book.name;
@@ -24,12 +25,24 @@ function makeCard(book) {
     let year = document.createElement("p");
     year.textContent = `Relesed In: ${book.year}`;
 
-    let read = document.createElement("p")
-    read.textContent = (book.read == true) ? "Book Has Been Read" : "Hasn't Read The Book";
+    let readLabel = document.createElement("label");
+    readLabel.for = "readLabel";
+    readLabel.textContent = "Read:";
+    
+    let read = document.createElement("input");
+    read.type = "checkbox";
+    read.checked = book.read;
+    read.id = "readLabel";
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete Book";
+    deleteBtn.id = "btnDeleteBook";
 
     newDiv.appendChild(title);
     newDiv.appendChild(year);
+    newDiv.appendChild(readLabel);
     newDiv.appendChild(read);
+    newDiv.appendChild(deleteBtn);
 
     return newDiv;
 };
@@ -39,6 +52,14 @@ function createRow() {
     newRow.classList.add("container-row")
     return newRow;
 }
+
+function removeBook(idRemove) {
+    for (let i = 0; i < myLibrary.length; i++) {
+        if (myLibrary[i].id == idRemove) {
+            myLibrary.splice(i, 1);
+        };
+    };
+};
 
 function displayCardsForBooks() {
     for (const Book of myLibrary) {
@@ -68,8 +89,16 @@ const newBookForm = document.getElementById("newBookForm");
 
 const addBookButton = document.getElementById("btnAddBook");
 
-newBookButton.addEventListener('click', () => {
-    newBookDialog.show();
+document.addEventListener('click', e => {
+    if (e.target.id == "btnNewBook") {
+        newBookDialog.show();   
+    }; 
+
+    if (e.target.id == "btnDeleteBook") {
+        removeBook(e.target.parentElement.id);
+        library.innerHTML = "";
+        displayCardsForBooks();
+    };
 });
 
 addBookButton.addEventListener('click', e => {
