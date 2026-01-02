@@ -1,0 +1,10 @@
+.container,
+.container-main {
+    display: flex;
+}
+
+.container-main {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
