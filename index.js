@@ -34,20 +34,27 @@ function makeCard(book) {
     return newDiv;
 };
 
+function createRow() {
+    let newRow = document.createElement("row");
+    newRow.classList.add("container-row")
+    return newRow;
+}
+
 function displayCardsForBooks() {
     for (const Book of myLibrary) {
-        for (const Row of library.children) {
-            if (Row.childElementCount >= maxRow && Row == library.lastElementChild) {
-                let newRow = document.createElement("row");
-                Row.classList.add("container-row")
-
-                library.append(newRow);
-
-                continue
-            } else {
-                Row.appendChild(makeCard(Book));
+        if (library.childElementCount == 0) {
+            library.append(createRow());
+        } else {
+            for (const Row of library.children) {
+                if (Row.childElementCount >= maxRow) {
+                    if (Row == library.lastElementChild) {
+                        library.append(createRow());
+                    }
+                } else {
+                    Row.appendChild(makeCard(Book));
+                };
             };
-        };
+        }
     };
 };
 
@@ -78,9 +85,7 @@ addBookButton.addEventListener('click', e => {
     newBookForm.newBookYear.value = "";
     newBookForm.newBookRead.checked = false;
 
-    for (const row of library.children) {
-        row.innerHTML = "";
-    };
+    library.innerHTML = "";
 
     displayCardsForBooks();
 });
