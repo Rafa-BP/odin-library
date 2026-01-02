@@ -1,4 +1,7 @@
 const myLibrary = [];
+const library = document.getElementById("card-container");
+
+const maxRow = 6;
 
 function Book(name, year, read) {
     this.id = crypto.randomUUID();
@@ -9,6 +12,43 @@ function Book(name, year, read) {
 
 function addBookToLibrary(name, year) {
     myLibrary.push(new Book(name, year));
+};
+
+function makeCard(book) {
+    let newDiv = document.createElement("div");
+    newDiv.classList.add("card");
+
+    let title = document.createElement("h3");
+    title.textContent = book.name;
+
+    let year = document.createElement("p");
+    year.textContent = `Relesed In: ${book.year}`;
+
+    let read = document.createElement("p")
+    read.textContent = (book.read == true) ? "Book Has Been Read" : "Hasn't Read The Book";
+
+    newDiv.appendChild(title);
+    newDiv.appendChild(year);
+    newDiv.appendChild(read);
+
+    return newDiv;
+};
+
+function displayCardsForBooks() {
+    for (const Book of myLibrary) {
+        for (const Row of library.children) {
+            if (Row.childElementCount >= maxRow && Row == library.lastElementChild) {
+                let newRow = document.createElement("row");
+                Row.classList.add("container-row")
+
+                library.append(newRow);
+
+                continue
+            } else {
+                Row.appendChild(makeCard(Book));
+            };
+        };
+    };
 };
 
 myLibrary.push(new Book("Huh", 3));
@@ -27,7 +67,7 @@ newBookButton.addEventListener('click', () => {
 
 addBookButton.addEventListener('click', e => {
     e.preventDefault();
-    console.log(new Book(
+    myLibrary.push(new Book(
         newBookForm.newBookName.value,
         newBookForm.newBookYear.value,
         newBookForm.newBookRead.checked
@@ -37,4 +77,10 @@ addBookButton.addEventListener('click', e => {
     newBookForm.newBookName.value = "";
     newBookForm.newBookYear.value = "";
     newBookForm.newBookRead.checked = false;
+
+    for (const row of library.children) {
+        row.innerHTML = "";
+    };
+
+    displayCardsForBooks();
 });
