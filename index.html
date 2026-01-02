@@ -13,11 +13,24 @@
     </div>
 
     <dialog id="newBookPrompt">
-        <h3>Add New Book</h3>
-        <label for="newBookName">Book Name</label>
-        <input type="text" id="newBookName">
-        <label for="newBookYear">Release Year</label>
-        <input type="text" id="newBookYear">
+        <form class="container-main" method="dialog" id="newBookForm">
+
+            <h3>New Book</h3>
+
+            <label for="newBookName">Book Name</label>
+            <input type="text" id="newBookName">
+
+            <label for="newBookYear">Release Year</label>
+            <input type="text" id="newBookYear">
+
+            <div style="display: flex; flex-direction: row;">
+                <label for="newBookRead">Read: </label> 
+                <input type="checkbox" id="newBookRead">
+            </div>
+
+            <button id="btnAddBook" type="submit">Add Book</button>
+
+        </form>
     </dialog>
 
     <script src="./index.js"></script>
