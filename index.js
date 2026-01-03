@@ -3,15 +3,12 @@ const library = document.getElementById("card-container");
 
 const maxRow = 6;
 
-function Book(name, year, read) {
+function Book(name, author, pageNumber, read) {
     this.id = crypto.randomUUID();
     this.name = name;
-    this.year = year;
+    this.author = author;
+    this.pageNumber = pageNumber;
     this.read = read;
-};
-
-function addBookToLibrary(name, year) {
-    myLibrary.push(new Book(name, year));
 };
 
 function makeCard(book) {
@@ -22,8 +19,11 @@ function makeCard(book) {
     let title = document.createElement("h3");
     title.textContent = book.name;
 
-    let year = document.createElement("p");
-    year.textContent = `Relesed In: ${book.year}`;
+    let author = document.createElement("p");
+    author.textContent = `Author: ${book.author}`;
+
+    let pages = document.createElement("p");
+    pages.textContent = `Pages: ${book.pageNumber}`;
 
     let readLabel = document.createElement("label");
     readLabel.for = "readLabel";
@@ -39,7 +39,8 @@ function makeCard(book) {
     deleteBtn.id = "btnDeleteBook";
 
     newDiv.appendChild(title);
-    newDiv.appendChild(year);
+    newDiv.appendChild(author);
+    newDiv.appendChild(pages);
     newDiv.appendChild(readLabel);
     newDiv.appendChild(read);
     newDiv.appendChild(deleteBtn);
@@ -65,6 +66,7 @@ function displayCardsForBooks() {
     for (const Book of myLibrary) {
         if (library.childElementCount == 0) {
             library.append(createRow());
+            library.children[0].appendChild(makeCard(Book));
         } else {
             for (const Row of library.children) {
                 if (Row.childElementCount >= maxRow) {
@@ -78,10 +80,6 @@ function displayCardsForBooks() {
         }
     };
 };
-
-myLibrary.push(new Book("Huh", 3));
-myLibrary.push(new Book("Yea", 323));
-myLibrary.push(new Book("Nay", 1000));
 
 const newBookButton = document.getElementById("btnNewBook");
 const newBookDialog = document.getElementById("newBookPrompt");
@@ -105,13 +103,15 @@ addBookButton.addEventListener('click', e => {
     e.preventDefault();
     myLibrary.push(new Book(
         newBookForm.newBookName.value,
-        newBookForm.newBookYear.value,
+        newBookForm.newBookAuthor.value,
+        newBookForm.newBookPages.value,
         newBookForm.newBookRead.checked
     ));
     newBookDialog.close();
-    
+
     newBookForm.newBookName.value = "";
-    newBookForm.newBookYear.value = "";
+    newBookForm.newBookAuthor.value = "";
+    newBookForm.newBookPages.value = "";
     newBookForm.newBookRead.checked = false;
 
     library.innerHTML = "";
